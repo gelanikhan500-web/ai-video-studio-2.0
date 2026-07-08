@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Studio - Premium AI Video Generation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- ==================== SPLASH SCREEN ==================== -->
+<div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+        <div class="splash-logo-container">
+            <div class="splash-ring ring-1"></div>
+            <div class="splash-ring ring-2"></div>
+            <div class="splash-ring ring-3"></div>
+            <div class="splash-icon">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF0844"/>
+                            <stop offset="50%" style="stop-color:#FF4466"/>
+                            <stop offset="100%" style="stop-color:#FF6B6B"/>
+                        </linearGradient>
+                        <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#fff"/>
+                            <stop offset="100%" style="stop-color:#ffe0e6"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <rect x="4" y="4" width="72" height="72" rx="20" fill="url(#logoGrad1)" filter="url(#glow)"/>
+                    <rect x="8" y="8" width="64" height="64" rx="16" fill="url(#logoGrad1)" opacity="0.9"/>
+                    <path d="M30 22L58 40L30 58V22Z" fill="url(#logoGrad2)" opacity="0.95"/>
+                    <circle cx="26" cy="26" r="4" fill="white" opacity="0.6"/>
+                    <rect x="18" y="50" width="20" height="3" rx="1.5" fill="white" opacity="0.4"/>
+                    <rect x="18" y="56" width="14" height="3" rx="1.5" fill="white" opacity="0.3"/>
+                </svg>
+            </div>
+        </div>
+        <div class="splash-text">
+            <h1 class="splash-title">AI Video Studio</h1>
+            <p class="splash-subtitle">Premium AI Video Generation</p>
+        </div>
+        <div class="splash-loader">
+            <div class="splash-progress">
+                <div class="splash-progress-bar"></div>
+            </div>
+            <span class="splash-percent">0%</span>
+        </div>
+        <div class="splash-features">
+            <span class="splash-feature sf-1"><i class="fas fa-image"></i> Image to Video</span>
+            <span class="splash-feature sf-2"><i class="fas fa-font"></i> Text to Video</span>
+            <span class="splash-feature sf-3"><i class="fas fa-magic"></i> AI Powered</span>
+        </div>
+    </div>
+    <div class="splash-particles" id="splashParticles"></div>
+</div>
+
+<!-- ==================== AUTH SCREENS ==================== -->
+
+<!-- LOGIN -->
+<div id="loginScreen" class="screen auth-screen" style="display:none;">
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <div class="logo-icon-sm">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#logoGrad1)"/>
+                        <path d="M15 11L29 20L15 29V11Z" fill="white" opacity="0.95"/>
+                    </svg>
+                </div>
+                <span class="logo-text">AI Video Studio</span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to continue creating amazing videos</p>
+        </div>
+        <form id="loginForm" class="auth-form">
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-envelope"></i></div>
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-lock"></i></div>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="button" class="toggle-pass" onclick="togglePassword('loginPassword', this)">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <div class="auth-options">
+                <label class="remember-me">
+                    <input type="checkbox"> <span>Remember me</span>
+                </label>
+                <a href="#" onclick="showScreen('forgotScreen')" class="forgot-link">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+                <span>Sign In</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="auth-divider">
+                <span>or continue with</span>
+            </div>
+            <button type="button" class="btn-google" onclick="googleLogin()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="#" onclick="showScreen('signupScreen')">Sign Up</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="signupScreen" class="screen auth-screen" style="display:none;">
+    <div class="auth-container">
+        <div class="auth-header">
+            <button class="back-btn" onclick="showScreen('loginScreen')"><i class="fas fa-arrow-left"></i></button>
+            <h2>Create Account</h2>
+            <p>Join AI Video Studio today</p>
+        </div>
+        <form id="signupForm" class="auth-form">
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-user"></i></div>
+                <input type="text" id="signupName" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-envelope"></i></div>
+                <input type="email" id="signupEmail" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-lock"></i></div>
+                <input type="password" id="signupPassword" placeholder="Password (min 8 chars)" required minlength="8">
+                <button type="button" class="toggle-pass" onclick="togglePassword('signupPassword', this)">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-lock"></i></div>
+                <input type="password" id="signupConfirm" placeholder="Confirm Password" required>
+            </div>
+            <div class="password-strength" id="passStrength">
+                <div class="strength-bar"><div class="strength-fill"></div></div>
+                <span class="strength-text">Password Strength</span>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+                <span>Create Account</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="auth-divider"><span>or</span></div>
+            <button type="button" class="btn-google" onclick="googleLogin()">
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                <span>Sign up with Google</span>
+            </button>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="#" onclick="showScreen('loginScreen')">Sign In</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- OTP VERIFICATION -->
+<div id="otpScreen" class="screen auth-screen" style="display:none;">
+    <div class="auth-container">
+        <div class="auth-header">
+            <button class="back-btn" onclick="showScreen('signupScreen')"><i class="fas fa-arrow-left"></i></button>
+            <div class="otp-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2>Verify Email</h2>
+            <p>Enter the 6-digit code sent to <span id="otpEmail" class="highlight-email"></span></p>
+        </div>
+        <form id="otpForm" class="auth-form">
+            <div class="otp-inputs">
+                <input type="text" maxlength="1" class="otp-input" data-index="0" autofocus>
+                <input type="text" maxlength="1" class="otp-input" data-index="1">
+                <input type="text" maxlength="1" class="otp-input" data-index="2">
+                <input type="text" maxlength="1" class="otp-input" data-index="3">
+                <input type="text" maxlength="1" class="otp-input" data-index="4">
+                <input type="text" maxlength="1" class="otp-input" data-index="5">
+            </div>
+            <div class="otp-timer">
+                <span id="otpTimer">Resend code in <strong>60s</strong></span>
+                <button type="button" id="resendOtp" class="resend-btn" style="display:none;" onclick="resendOTP()">Resend Code</button>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+                <span>Verify & Continue</span>
+                <i class="fas fa-check"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotScreen" class="screen auth-screen" style="display:none;">
+    <div class="auth-container">
+        <div class="auth-header">
+            <button class="back-btn" onclick="showScreen('loginScreen')"><i class="fas fa-arrow-left"></i></button>
+            <div class="otp-icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <h2>Reset Password</h2>
+            <p>Enter your email to receive a reset link</p>
+        </div>
+        <form id="forgotForm" class="auth-form">
+            <div class="input-group">
+                <div class="input-icon"><i class="fas fa-envelope"></i></div>
+                <input type="email" id="forgotEmail" placeholder="Email Address" required>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+                <span>Send Reset Link</span>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <div class="auth-footer">
+                <p>Remember your password? <a href="#" onclick="showScreen('loginScreen')">Sign In</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MAIN DASHBOARD ==================== -->
+<div id="dashboardScreen" class="screen" style="display:none;">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <div class="logo-icon-sm">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#logoGrad1)"/>
+                    <path d="M15 11L29 20L15 29V11Z" fill="white" opacity="0.95"/>
+                </svg>
+            </div>
+            <span class="top-bar-title">AI Video Studio</span>
+        </div>
+        <div class="top-bar-right">
+            <button class="notification-btn" onclick="showNotifications()">
+                <i class="fas fa-bell"></i>
+                <span class="notif-badge" id="notifBadge" style="display:none;">3</span>
+            </button>
+            <div class="user-avatar" onclick="showScreen('profileScreen')">
+                <span id="avatarInitial">U</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1>Welcome back, <span id="userName" class="gradient-text">User</span>!</h1>
+            <p>Create stunning AI videos in seconds</p>
+        </div>
+
+        <!-- Credits Card -->
+        <div class="credits-card glass-card">
+            <div class="credits-card-bg"></div>
+            <div class="credits-info">
+                <div class="credits-label">Available Credits</div>
+                <div class="credits-amount" id="creditBalance">0</div>
+                <div class="credits-sub">
+                    <span class="credits-used"><i class="fas fa-history"></i> Used: <strong id="creditsUsed">0</strong></span>
+                </div>
+            </div>
+            <div class="credits-actions">
+                <button class="btn-deposit" onclick="showScreen('depositScreen')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Credits</span>
+                </button>
+                <button class="btn-history-sm" onclick="showScreen('creditHistoryScreen')">
+                    <i class="fas fa-clock"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Tools -->
+        <div class="section-header">
+            <h2>AI Tools</h2>
+            <span class="section-badge">2 Available</span>
+        </div>
+
+        <div class="tools-grid">
+            <!-- Image to Video -->
+            <div class="tool-card glass-card" onclick="showScreen('imageToVideoScreen')">
+                <div class="tool-icon-wrapper">
+                    <div class="tool-icon gradient-bg">
+                        <i class="fas fa-image"></i>
+                        <i class="fas fa-arrow-right tool-arrow"></i>
+                        <i class="fas fa-video"></i>
+                    </div>
+                </div>
+                <h3>Image to Video</h3>
+                <p>Transform static images into dynamic videos with AI</p>
+                <div class="tool-meta">
+                    <span class="tool-credit-cost"><i class="fas fa-coins"></i> 3 Credits</span>
+                    <span class="tool-arrow-btn"><i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+
+            <!-- Text to Video -->
+            <div class="tool-card glass-card" onclick="showScreen('textToVideoScreen')">
+                <div class="tool-icon-wrapper">
+                    <div class="tool-icon gradient-bg">
+                        <i class="fas fa-font"></i>
+                        <i class="fas fa-arrow-right tool-arrow"></i>
+                        <i class="fas fa-film"></i>
+                    </div>
+                </div>
+                <h3>Text to Video</h3>
+                <p>Generate stunning videos from text descriptions</p>
+                <div class="tool-meta">
+                    <span class="tool-credit-cost"><i class="fas fa-coins"></i> 5 Credits</span>
+                    <span class="tool-arrow-btn"><i class="fas fa-arrow-right"></i></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Videos -->
+        <div class="section-header">
+            <h2>Recent Videos</h2>
+            <a href="#" onclick="showScreen('historyScreen')" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="recent-videos" id="recentVideos">
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-video-slash"></i></div>
+                <h3>No Videos Yet</h3>
+                <p>Start creating amazing AI videos now!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('dashboardScreen', this)">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('historyScreen', this)">
+            <i class="fas fa-clock"></i>
+            <span>History</span>
+        </button>
+        <button class="nav-create" onclick="showToolSelector()">
+            <i class="fas fa-plus"></i>
+        </button>
+        <button class="nav-item" onclick="switchTab('depositScreen', this)">
+            <i class="fas fa-wallet"></i>
+            <span>Wallet</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('profileScreen', this)">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </div>
+</div>
+
+<!-- ==================== DEPOSIT SCREEN ==================== -->
+<div id="depositScreen" class="screen" style="display:none;">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Add Credits</h2>
+        <div></div>
+    </div>
+
+    <div class="deposit-content">
+        <!-- Credits Calculator -->
+        <div class="calculator-card glass-card">
+            <h3><i class="fas fa-calculator"></i> Credits Calculator</h3>
+            <div class="calc-input-group">
+                <label>Enter Amount (PKR)</label>
+                <div class="calc-input-wrapper">
+                    <span class="calc-currency">PKR</span>
+                    <input type="number" id="depositAmount" min="50" max="50000" value="50" oninput="calculateCredits()">
+                </div>
+                <div class="calc-range">
+                    <span>Min: PKR 50</span>
+                    <span>Max: PKR 50,000</span>
+                </div>
+            </div>
+            <div class="calc-result">
+                <div class="calc-equals">=</div>
+                <div class="calc-credits">
+                    <span id="calcCredits" class="calc-credits-num">12</span>
+                    <span class="calc-credits-label">Credits</span>
+                </div>
+            </div>
+            <div class="calc-rate">Rate: PKR 50 = 12 Credits</div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="payment-method-card glass-card">
+            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+            <div class="payment-option active">
+                <div class="payment-logo">
+                    <div class="easypaisa-logo">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+                <div class="payment-details">
+                    <strong>Easypaisa</strong>
+                    <p>Mobile Wallet Payment</p>
+                </div>
+                <i class="fas fa-check-circle payment-check"></i>
+            </div>
+
+            <div class="payment-info-card">
+                <div class="payment-info-row">
+                    <span class="info-label">Account Name</span>
+                    <span class="info-value">Qambeer Ali</span>
+                </div>
+                <div class="payment-info-row">
+                    <span class="info-label">Account Number</span>
+                    <div class="info-value-copy">
+                        <span id="accountNumber">03268946071</span>
+                        <button class="copy-btn" onclick="copyAccountNumber()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="payment-form-card glass-card">
+            <h3><i class="fas fa-receipt"></i> Payment Confirmation</h3>
+            <form id="depositForm">
+                <div class="input-group">
+                    <label>Deposit Amount (PKR)</label>
+                    <input type="number" id="depositAmountField" min="50" max="50000" placeholder="Enter amount" required>
+                </div>
+                <div class="input-group">
+                    <label>Transaction ID (TRX ID)</label>
+                    <input type="text" id="trxId" placeholder="Enter transaction ID" required>
+                </div>
+                <div class="input-group">
+                    <label>Payment Screenshot</label>
+                    <div class="file-upload-area" id="screenshotArea">
+                        <input type="file" id="paymentScreenshot" accept="image/*" hidden>
+                        <div class="file-upload-content" onclick="document.getElementById('paymentScreenshot').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload screenshot</p>
+                            <span>PNG, JPG up to 5MB</span>
+                        </div>
+                        <div class="file-preview" id="screenshotPreview" style="display:none;">
+                            <img id="screenshotImg" src="" alt="Screenshot">
+                            <button type="button" class="remove-file" onclick="removeScreenshot()"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Note (Optional)</label>
+                    <textarea id="depositNote" placeholder="Any additional information..." rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-full btn-large">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Confirm Payment</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Deposit History -->
+        <div class="section-header" style="margin-top:20px;">
+            <h3>Deposit History</h3>
+        </div>
+        <div id="depositHistory" class="deposit-history">
+            <div class="empty-state small">
+                <i class="fas fa-receipt"></i>
+                <p>No deposits yet</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== IMAGE TO VIDEO SCREEN ==================== -->
+<div id="imageToVideoScreen" class="screen" style="display:none;">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Image to Video</h2>
+        <span class="header-badge"><i class="fas fa-coins"></i> 3</span>
+    </div>
+
+    <div class="tool-content">
+        <!-- Step 1: Upload Image -->
+        <div class="tool-step" id="i2vStep1">
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-line"></div>
+                <div class="step-dot"></div>
+                <div class="step-line"></div>
+                <div class="step-dot"></div>
+            </div>
+
+            <div class="upload-card glass-card">
+                <div class="upload-area" id="imageUploadArea">
+                    <input type="file" id="sourceImage" accept="image/*" hidden>
+                    <div class="upload-content" onclick="document.getElementById('sourceImage').click()">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Upload Image</h3>
+                        <p>Drag & drop or click to select</p>
+                        <span class="upload-formats">JPG, PNG, WEBP • Max 10MB</span>
+                    </div>
+                </div>
+                <div class="image-preview-container" id="imagePreviewContainer" style="display:none;">
+                    <img id="imagePreview" src="" alt="Preview">
+                    <button class="change-image-btn" onclick="document.getElementById('sourceImage').click()">
+                        <i class="fas fa-camera"></i> Change
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label><i class="fas fa-magic"></i> Motion Prompt</label>
+                <textarea id="motionPrompt" placeholder="Describe the motion you want... e.g., 'Camera slowly zooms in, clouds moving in the sky, subtle wind effect'" rows="4"></textarea>
+                <div class="char-count"><span id="motionCharCount">0</span>/500</div>
+            </div>
+
+            <div class="options-row">
+                <div class="option-group">
+                    <label>Duration</label>
+                    <div class="option-pills">
+                        <button class="pill active" data-value="3" onclick="selectPill(this)">3s</button>
+                        <button class="pill" data-value="5" onclick="selectPill(this)">5s</button>
+                        <button class="pill" data-value="10" onclick="selectPill(this)">10s</button>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <label>Aspect Ratio</label>
+                    <div class="option-pills">
+                        <button class="pill" data-value="16:9" onclick="selectPill(this)">16:9</button>
+                        <button class="pill active" data-value="9:16" onclick="selectPill(this)">9:16</button>
+                        <button class="pill" data-value="1:1" onclick="selectPill(this)">1:1</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-full btn-large" id="generateI2V" onclick="generateImageToVideo()">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <span>Generate Video</span>
+                <span class="btn-credits"><i class="fas fa-coins"></i> 3 Credits</span>
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div class="generation-progress" id="i2vProgress" style="display:none;">
+            <div class="progress-card glass-card">
+                <div class="progress-animation">
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#f0f0f0" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="url(#progressGrad)" stroke-width="8" 
+                                stroke-dasharray="339.3" stroke-dashoffset="339.3" id="i2vProgressCircle"
+                                stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                            <defs>
+                                <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#FF0844"/>
+                                    <stop offset="100%" style="stop-color:#FF6B6B"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="progress-percent" id="i2vPercent">0%</span>
+                    </div>
+                </div>
+                <h3 id="i2vProgressText">Initializing AI Engine...</h3>
+                <p class="progress-sub" id="i2vProgressSub">Please wait while we create your video</p>
+                <div class="progress-steps">
+                    <div class="p-step active" id="pStep1"><i class="fas fa-check"></i> Analyzing Image</div>
+                    <div class="p-step" id="pStep2"><i class="fas fa-circle"></i> Generating Motion</div>
+                    <div class="p-step" id="pStep3"><i class="fas fa-circle"></i> Rendering Video</div>
+                    <div class="p-step" id="pStep4"><i class="fas fa-circle"></i> Finalizing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div class="generation-result" id="i2vResult" style="display:none;">
+            <div class="result-card glass-card">
+                <div class="result-badge"><i class="fas fa-check-circle"></i> Video Generated!</div>
+                <div class="video-player">
+                    <video id="i2vVideo" controls>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="result-actions">
+                    <button class="btn-primary btn-full" onclick="downloadVideo('i2v')">
+                        <i class="fas fa-download"></i> Download MP4
+                    </button>
+                    <div class="result-actions-row">
+                        <button class="btn-outline" onclick="shareVideo()">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                        <button class="btn-outline" onclick="resetI2V()">
+                            <i class="fas fa-redo"></i> New Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== TEXT TO VIDEO SCREEN ==================== -->
+<div id="textToVideoScreen" class="screen" style="display:none;">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Text to Video</h2>
+        <span class="header-badge"><i class="fas fa-coins"></i> 5</span>
+    </div>
+
+    <div class="tool-content">
+        <div class="tool-step" id="t2vStep1">
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-line"></div>
+                <div class="step-dot"></div>
+                <div class="step-line"></div>
+                <div class="step-dot"></div>
+            </div>
+
+            <div class="prompt-card glass-card">
+                <label><i class="fas fa-pen-fancy"></i> Video Prompt</label>
+                <textarea id="videoPrompt" placeholder="Describe your video in detail... e.g., 'A majestic eagle soaring over snow-capped mountains at sunset, with golden light reflecting off the peaks'" rows="5"></textarea>
+                <div class="char-count"><span id="promptCharCount">0</span>/1000</div>
+                
+                <div class="prompt-suggestions">
+                    <span class="suggestion-label">Try:</span>
+                    <button class="suggestion-chip" onclick="setPrompt(this)">Sunset over ocean</button>
+                    <button class="suggestion-chip" onclick="setPrompt(this)">City timelapse</button>
+                    <button class="suggestion-chip" onclick="setPrompt(this)">Forest in rain</button>
+                    <button class="suggestion-chip" onclick="setPrompt(this)">Space nebula</button>
+                </div>
+            </div>
+
+            <div class="style-selector glass-card">
+                <label><i class="fas fa-palette"></i> Video Style</label>
+                <div class="style-grid">
+                    <button class="style-option active" data-style="realistic" onclick="selectStyle(this)">
+                        <div class="style-preview" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <span>Realistic</span>
+                    </button>
+                    <button class="style-option" data-style="cinematic" onclick="selectStyle(this)">
+                        <div class="style-preview" style="background:linear-gradient(135deg,#0f0c29,#302b63)">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <span>Cinematic</span>
+                    </button>
+                    <button class="style-option" data-style="anime" onclick="selectStyle(this)">
+                        <div class="style-preview" style="background:linear-gradient(135deg,#ff6b6b,#ffa07a)">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span>Anime</span>
+                    </button>
+                    <button class="style-option" data-style="3d" onclick="selectStyle(this)">
+                        <div class="style-preview" style="background:linear-gradient(135deg,#11998e,#38ef7d)">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <span>3D Render</span>
+                    </button>
+                    <button class="style-option" data-style="watercolor" onclick="selectStyle(this)">
+                        <div class="style-preview" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <span>Watercolor</span>
+                    </button>
+                    <button class="style-option" data-style="cyberpunk" onclick="selectStyle(this)">
+                        <div class="style-preview" style="background:linear-gradient(135deg,#f953c6,#b91d73)">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <span>Cyberpunk</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="options-row">
+                <div class="option-group">
+                    <label>Duration</label>
+                    <div class="option-pills">
+                        <button class="pill active" data-value="3" onclick="selectPill(this)">3s</button>
+                        <button class="pill" data-value="5" onclick="selectPill(this)">5s</button>
+                        <button class="pill" data-value="10" onclick="selectPill(this)">10s</button>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <label>Aspect Ratio</label>
+                    <div class="option-pills">
+                        <button class="pill" data-value="16:9" onclick="selectPill(this)">16:9</button>
+                        <button class="pill active" data-value="9:16" onclick="selectPill(this)">9:16</button>
+                        <button class="pill" data-value="1:1" onclick="selectPill(this)">1:1</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-full btn-large" onclick="generateTextToVideo()">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                <span>Generate Video</span>
+                <span class="btn-credits"><i class="fas fa-coins"></i> 5 Credits</span>
+            </button>
+        </div>
+
+        <!-- Progress -->
+        <div class="generation-progress" id="t2vProgress" style="display:none;">
+            <div class="progress-card glass-card">
+                <div class="progress-animation">
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#f0f0f0" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="url(#progressGrad)" stroke-width="8" 
+                                stroke-dasharray="339.3" stroke-dashoffset="339.3" id="t2vProgressCircle"
+                                stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                        </svg>
+                        <span class="progress-percent" id="t2vPercent">0%</span>
+                    </div>
+                </div>
+                <h3 id="t2vProgressText">Processing your prompt...</h3>
+                <p class="progress-sub">AI is creating your video</p>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div class="generation-result" id="t2vResult" style="display:none;">
+            <div class="result-card glass-card">
+                <div class="result-badge"><i class="fas fa-check-circle"></i> Video Generated!</div>
+                <div class="video-player">
+                    <video id="t2vVideo" controls>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="result-actions">
+                    <button class="btn-primary btn-full" onclick="downloadVideo('t2v')">
+                        <i class="fas fa-download"></i> Download MP4
+                    </button>
+                    <div class="result-actions-row">
+                        <button class="btn-outline" onclick="shareVideo()">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                        <button class="btn-outline" onclick="resetT2V()">
+                            <i class="fas fa-redo"></i> New Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== HISTORY SCREEN ==================== -->
+<div id="historyScreen" class="screen" style="display:none;">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Video History</h2>
+        <div></div>
+    </div>
+
+    <div class="history-content">
+        <div class="history-tabs">
+            <button class="htab active" onclick="filterHistory('all', this)">All</button>
+            <button class="htab" onclick="filterHistory('image', this)">Image to Video</button>
+            <button class="htab" onclick="filterHistory('text', this)">Text to Video</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-video-slash"></i></div>
+                <h3>No Videos Yet</h3>
+                <p>Your generated videos will appear here</p>
+                <button class="btn-primary" onclick="showScreen('dashboardScreen')">
+                    <i class="fas fa-plus"></i> Create Video
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== CREDIT HISTORY SCREEN ==================== -->
+<div id="creditHistoryScreen" class="screen" style="display:none;">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Credit History</h2>
+        <div></div>
+    </div>
+
+    <div class="credit-history-content">
+        <div class="credit-summary glass-card">
+            <div class="credit-stat">
+                <span class="stat-value gradient-text" id="totalCreditsAdded">0</span>
+                <span class="stat-label">Total Added</span>
+            </div>
+            <div class="credit-stat-divider"></div>
+            <div class="credit-stat">
+                <span class="stat-value" id="totalCreditsUsedStat">0</span>
+                <span class="stat-label">Total Used</span>
+            </div>
+            <div class="credit-stat-divider"></div>
+            <div class="credit-stat">
+                <span class="stat-value" style="color:#22c55e;" id="totalCreditsRemaining">0</span>
+                <span class="stat-label">Remaining</span>
+            </div>
+        </div>
+
+        <div id="creditHistoryList" class="credit-history-list">
+            <div class="empty-state small">
+                <i class="fas fa-coins"></i>
+                <p>No credit transactions yet</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PROFILE SCREEN ==================== -->
+<div id="profileScreen" class="screen" style="display:none;">
+    <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-arrow-left"></i></button>
+        <h2>Profile</h2>
+        <div></div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-header-card glass-card">
+            <div class="profile-avatar">
+                <span id="profileInitial">U</span>
+            </div>
+            <h3 id="profileName">User</h3>
+            <p id="profileEmail">user@email.com</p>
+            <div class="profile-stats">
+                <div class="p-stat">
+                    <strong id="pStatCredits">0</strong>
+                    <span>Credits</span>
+                </div>
+                <div class="p-stat">
+                    <strong id="pStatVideos">0</strong>
+                    <span>Videos</span>
+                </div>
+                <div class="p-stat">
+                    <strong id="pStatDeposits">0</strong>
+                    <span>Deposits</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-menu">
+            <button class="menu-item" onclick="showScreen('depositScreen')">
+                <div class="menu-icon" style="background:#fff0f3;color:#FF0844;"><i class="fas fa-wallet"></i></div>
+                <span>Add Credits</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="menu-item" onclick="showScreen('creditHistoryScreen')">
+                <div class="menu-icon" style="background:#f0f9ff;color:#3b82f6;"><i class="fas fa-coins"></i></div>
+                <span>Credit History</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="menu-item" onclick="showScreen('historyScreen')">
+                <div class="menu-icon" style="background:#f0fdf4;color:#22c55e;"><i class="fas fa-video"></i></div>
+                <span>Video History</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="menu-item" onclick="showEditProfile()">
+                <div class="menu-icon" style="background:#fefce8;color:#eab308;"><i class="fas fa-user-edit"></i></div>
+                <span>Edit Profile</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="menu-item" onclick="showChangePassword()">
+                <div class="menu-icon" style="background:#fdf4ff;color:#a855f7;"><i class="fas fa-lock"></i></div>
+                <span>Change Password</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="menu-item danger" onclick="logout()">
+                <div class="menu-icon" style="background:#fef2f2;color:#ef4444;"><i class="fas fa-sign-out-alt"></i></div>
+                <span>Logout</span>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="adminScreen" class="screen" style="display:none;">
+    <div class="admin-header">
+        <div class="admin-header-left">
+            <h2><i class="fas fa-shield-alt"></i> Admin Panel</h2>
+        </div>
+        <button class="back-btn" onclick="showScreen('dashboardScreen')"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="admin-content">
+        <!-- Admin Stats -->
+        <div class="admin-stats-grid">
+            <div class="admin-stat-card" style="border-left:4px solid #FF0844;">
+                <div class="admin-stat-icon" style="background:#fff0f3;color:#FF0844;"><i class="fas fa-users"></i></div>
+                <div>
+                    <span class="admin-stat-value" id="adminTotalUsers">0</span>
+                    <span class="admin-stat-label">Total Users</span>
+                </div>
+            </div>
+            <div class="admin-stat-card" style="border-left:4px solid #f59e0b;">
+                <div class="admin-stat-icon" style="background:#fefce8;color:#f59e0b;"><i class="fas fa-clock"></i></div>
+                <div>
+                    <span class="admin-stat-value" id="adminPendingDeposits">0</span>
+                    <span class="admin-stat-label">Pending Deposits</span>
+                </div>
+            </div>
+            <div class="admin-stat-card" style="border-left:4px solid #22c55e;">
+                <div class="admin-stat-icon" style="background:#f0fdf4;color:#22c55e;"><i class="fas fa-check-circle"></i></div>
+                <div>
+                    <span class="admin-stat-value" id="adminApprovedDeposits">0</span>
+                    <span class="admin-stat-label">Approved</span>
+                </div>
+            </div>
+            <div class="admin-stat-card" style="border-left:4px solid #3b82f6;">
+                <div class="admin-stat-icon" style="background:#eff6ff;color:#3b82f6;"><i class="fas fa-coins"></i></div>
+                <div>
+                    <span class="admin-stat-value" id="adminTotalCredits">0</span>
+                    <span class="admin-stat-label">Credits Added</span>
+                </div>
+            </div>
+            <div class="admin-stat-card" style="border-left:4px solid #a855f7;">
+                <div class="admin-stat-icon" style="background:#faf5ff;color:#a855f7;"><i class="fas fa-video"></i></div>
+                <div>
+                    <span class="admin-stat-value" id="adminTotalVideos">0</span>
+                    <span class="admin-stat-label">Videos Generated</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('deposits', this)">
+                <i class="fas fa-receipt"></i> Deposits
+            </button>
+            <button class="admin-tab" onclick="switchAdminTab('users', this)">
+                <i class="fas fa-users"></i> Users
+            </button>
+        </div>
+
+        <!-- Deposit Requests -->
+        <div id="adminDepositsTab" class="admin-tab-content">
+            <div id="adminDepositList" class="admin-deposit-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Users -->
+        <div id="adminUsersTab" class="admin-tab-content" style="display:none;">
+            <div id="adminUserList" class="admin-user-list">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== TOOL SELECTOR MODAL ==================== -->
+<div id="toolModal" class="modal" style="display:none;">
+    <div class="modal-overlay" onclick="closeToolSelector()"></div>
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <h3>Create New Video</h3>
+        <div class="modal-tools">
+            <button class="modal-tool-btn" onclick="closeToolSelector();showScreen('imageToVideoScreen')">
+                <div class="modal-tool-icon" style="background:linear-gradient(135deg,#FF0844,#FF6B6B);">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="modal-tool-info">
+                    <strong>Image to Video</strong>
+                    <span>Upload image & animate it</span>
+                </div>
+                <span class="modal-tool-credits"><i class="fas fa-coins"></i> 3</span>
+            </button>
+            <button class="modal-tool-btn" onclick="closeToolSelector();showScreen('textToVideoScreen')">
+                <div class="modal-tool-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+                    <i class="fas fa-font"></i>
+                </div>
+                <div class="modal-tool-info">
+                    <strong>Text to Video</strong>
+                    <span>Generate from description</span>
+                </div>
+                <span class="modal-tool-credits"><i class="fas fa-coins"></i> 5</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== TOAST NOTIFICATION ==================== -->
+<div id="toast" class="toast" style="display:none;">
+    <div class="toast-icon"><i id="toastIcon" class="fas fa-check-circle"></i></div>
+    <div class="toast-content">
+        <strong id="toastTitle">Success</strong>
+        <p id="toastMessage">Operation completed</p>
+    </div>
+    <button class="toast-close" onclick="hideToast()"><i class="fas fa-times"></i></button>
+</div>
+
+<!-- ==================== IMAGE VIEWER MODAL ==================== -->
+<div id="imageViewerModal" class="modal" style="display:none;">
+    <div class="modal-overlay" onclick="closeImageViewer()"></div>
+    <div class="image-viewer-content">
+        <button class="close-viewer" onclick="closeImageViewer()"><i class="fas fa-times"></i></button>
+        <img id="viewerImage" src="" alt="Screenshot">
+    </div>
+</div>
+
+<!-- SVG Gradients (global) -->
+<svg style="position:absolute;width:0;height:0;">
+    <defs>
+        <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FF0844"/>
+            <stop offset="100%" style="stop-color:#FF6B6B"/>
+        </linearGradient>
+    </defs>
+</svg>
+
+<script>
+// ==================== APP STATE ====================
+const APP = {
+    currentUser: null,
+    currentScreen: 'splashScreen',
+    users: JSON.parse(localStorage.getItem('avs_users') || '[]'),
+    deposits: JSON.parse(localStorage.getItem('avs_deposits') || '[]'),
+    videos: JSON.parse(localStorage.getItem('avs_videos') || '[]'),
+    creditHistory: JSON.parse(localStorage.getItem('avs_creditHistory') || '[]'),
+    otpData: null,
+    isAdmin: false
+};
+
+// ==================== SPLASH SCREEN ====================
+document.addEventListener('DOMContentLoaded', () => {
+    createSplashParticles();
+    animateSplash();
+});
+
+function createSplashParticles() {
+    const container = document.getElementById('splashParticles');
+    for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'splash-particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.width = (Math.random() * 6 + 2) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDelay = Math.random() * 3 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        container.appendChild(particle);
+    }
+}
+
+function animateSplash() {
+    const progressBar = document.querySelector('.splash-progress-bar');
+    const percentEl = document.querySelector('.splash-percent');
+    let progress = 0;
+    
+    const interval = setInterval(() => {
+        progress += Math.random() * 15 + 5;
+        if (progress > 100) progress = 100;
+        progressBar.style.width = progress + '%';
+        percentEl.textContent = Math.round(progress) + '%';
+        
+        if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+                const splash = document.getElementById('splashScreen');
+                splash.classList.add('splash-exit');
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    // Check if user is logged in
+                    const savedUser = localStorage.getItem('avs_currentUser');
+                    if (savedUser) {
+                        APP.currentUser = JSON.parse(savedUser);
+                        showScreen('dashboardScreen');
+                    } else {
+                        showScreen('loginScreen');
+                    }
+                }, 600);
+            }, 500);
+        }
+    }, 150);
+}
+
+// ==================== SCREEN MANAGEMENT ====================
+function showScreen(screenId) {
+    // Hide all screens
+    document.querySelectorAll('.screen').forEach(s => {
+        s.style.display = 'none';
+        s.classList.remove('screen-enter');
+    });
+    
+    const screen = document.getElementById(screenId);
+    if (screen) {
+        screen.style.display = 'block';
+        requestAnimationFrame(() => screen.classList.add('screen-enter'));
+        APP.currentScreen = screenId;
+        
+        if (screenId === 'dashboardScreen') updateDashboard();
+        if (screenId === 'profileScreen') updateProfile();
+        if (screenId === 'historyScreen') loadHistory();
+        if (screenId === 'creditHistoryScreen') loadCreditHistory();
+        if (screenId === 'adminScreen') loadAdminData();
+        if (screenId === 'depositScreen') loadDepositHistory();
+    }
+}
+
+function switchTab(screenId, btn) {
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    showScreen(screenId);
+}
+
+// ==================== AUTH FUNCTIONS ====================
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    // Admin check
+    if (email === 'admin@aivideostudio.com' && password === 'admin123') {
+        APP.currentUser = { id: 'admin', name: 'Admin', email: email, credits: 0, isAdmin: true };
+        APP.isAdmin = true;
+        localStorage.setItem('avs_currentUser', JSON.stringify(APP.currentUser));
+        showToast('Welcome Admin!', 'Admin panel access granted', 'success');
+        showScreen('adminScreen');
+        return;
+    }
+
+    const user = APP.users.find(u => u.email === email && u.password === password);
+    if (user) {
+        if (!user.verified) {
+            showToast('Email Not Verified', 'Please verify your email first', 'error');
+            return;
+        }
+        APP.currentUser = user;
+        localStorage.setItem('avs_currentUser', JSON.stringify(user));
+        showToast('Welcome Back!', 'Login successful', 'success');
+        showScreen('dashboardScreen');
+    } else {
+        showToast('Login Failed', 'Invalid email or password', 'error');
+    }
+});
+
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('signupName').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const confirm = document.getElementById('signupConfirm').value;
+
+    if (password !== confirm) {
+        showToast('Error', 'Passwords do not match', 'error');
+        return;
+    }
+
+    if (APP.users.find(u => u.email === email)) {
+        showToast('Error', 'Email already registered', 'error');
+        return;
+    }
+
+    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    APP.otpData = { name, email, password, otp, timestamp: Date.now() };
+    
+    document.getElementById('otpEmail').textContent = email;
+    showToast('OTP Sent', `Your verification code is: ${otp}`, 'info');
+    showScreen('otpScreen');
+    startOTPTimer();
+});
+
+document.getElementById('otpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const inputs = document.querySelectorAll('.otp-input');
+    let enteredOTP = '';
+    inputs.forEach(i => enteredOTP += i.value);
+
+    if (enteredOTP === APP.otpData.otp) {
+        const newUser = {
+            id: 'user_' + Date.now(),
+            name: APP.otpData.name,
+            email: APP.otpData.email,
+            password: APP.otpData.password,
+            credits: 0,
+            usedCredits: 0,
+            verified: true,
+            createdAt: new Date().toISOString(),
+            isAdmin: false
+        };
+        APP.users.push(newUser);
+        saveData();
+        APP.currentUser = newUser;
+        localStorage.setItem('avs_currentUser', JSON.stringify(newUser));
+        showToast('Account Created!', 'Welcome to AI Video Studio', 'success');
+        showScreen('dashboardScreen');
+    } else {
+        showToast('Invalid OTP', 'Please enter the correct code', 'error');
+    }
+});
+
+// OTP input navigation
+document.querySelectorAll('.otp-input').forEach((input, index) => {
+    input.addEventListener('input', function() {
+        if (this.value && index < 5) {
+            document.querySelectorAll('.otp-input')[index + 1].focus();
+        }
+    });
+    input.addEventListener('keydown', function(e) {
+        if (e.key === 'Backspace' && !this.value && index > 0) {
+            document.querySelectorAll('.otp-input')[index - 1].focus();
+        }
+    });
+    input.addEventListener('paste', function(e) {
+        e.preventDefault();
+        const text = e.clipboardData.getData('text').slice(0, 6);
+        const inputs = document.querySelectorAll('.otp-input');
+        text.split('').forEach((ch, i) => { if (inputs[i]) inputs[i].value = ch; });
+    });
+});
+
+function startOTPTimer() {
+    let seconds = 60;
+    const timerEl = document.getElementById('otpTimer');
+    const resendBtn = document.getElementById('resendOtp');
+    
+    const interval = setInterval(() => {
+        seconds--;
+        timerEl.innerHTML = `Resend code in <strong>${seconds}s</strong>`;
+        if (seconds <= 0) {
+            clearInterval(interval);
+            timerEl.style.display = 'none';
+            resendBtn.style.display = 'inline-block';
+        }
+    }, 1000);
+}
+
+function resendOTP() {
+    if (APP.otpData) {
+        APP.otpData.otp = Math.floor(100000 + Math.random() * 900000).toString();
+        showToast('OTP Resent', `New code: ${APP.otpData.otp}`, 'info');
+        document.getElementById('resendOtp').style.display = 'none';
+        document.getElementById('otpTimer').style.display = 'block';
+        startOTPTimer();
+    }
+}
+
+document.getElementById('forgotForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('forgotEmail').value.trim();
+    const user = APP.users.find(u => u.email === email);
+    if (user) {
+        showToast('Reset Link Sent', 'Check your email for the reset link (Demo: password reset to "newpass123")', 'success');
+        user.password = 'newpass123';
+        saveData();
+    } else {
+        showToast('Error', 'Email not found', 'error');
+    }
+});
+
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fas fa-eye-slash';
+    } else {
+        input.type = 'password';
+        icon.className = 'fas fa-eye';
+    }
+}
+
+function googleLogin() {
+    showToast('Google Login', 'Google OAuth integration requires server-side setup. Demo: use email/password.', 'info');
+}
+
+// Password strength
+document.getElementById('signupPassword')?.addEventListener('input', function() {
+    const val = this.value;
+    const fill = document.querySelector('.strength-fill');
+    const text = document.querySelector('.strength-text');
+    let strength = 0;
+    if (val.length >= 8) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+    const colors = ['#ef4444', '#f59e0b', '#22c55e', '#10b981'];
+    const labels = ['Weak', 'Fair', 'Good', 'Strong'];
+    fill.style.width = (strength * 25) + '%';
+    fill.style.background = colors[strength - 1] || '#ef4444';
+    text.textContent = labels[strength - 1] || 'Too short';
+});
+
+// ==================== DASHBOARD ====================
+function updateDashboard() {
+    if (!APP.currentUser) return;
+    
+    // Refresh user data from storage
+    const freshUser = APP.users.find(u => u.id === APP.currentUser.id);
+    if (freshUser) APP.currentUser = freshUser;
+    
+    document.getElementById('userName').textContent = APP.currentUser.name?.split(' ')[0] || 'User';
+    document.getElementById('avatarInitial').textContent = (APP.currentUser.name || 'U')[0].toUpperCase();
+    document.getElementById('creditBalance').textContent = APP.currentUser.credits || 0;
+    document.getElementById('creditsUsed').textContent = APP.currentUser.usedCredits || 0;
+
+    // Load recent videos
+    const userVideos = APP.videos.filter(v => v.userId === APP.currentUser.id).slice(-3).reverse();
+    const container = document.getElementById('recentVideos');
+    
+    if (userVideos.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-video-slash"></i></div>
+                <h3>No Videos Yet</h3>
+                <p>Start creating amazing AI videos now!</p>
+            </div>`;
+    } else {
+        container.innerHTML = userVideos.map(v => `
+            <div class="video-history-item glass-card">
+                <div class="video-thumb">
+                    <div class="thumb-placeholder"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="video-info">
+                    <h4>${v.type === 'image' ? 'Image to Video' : 'Text to Video'}</h4>
+                    <p>${(v.prompt || '').substring(0, 50)}...</p>
+                    <span class="video-date">${new Date(v.createdAt).toLocaleDateString()}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+// ==================== DEPOSIT SYSTEM ====================
+function calculateCredits() {
+    const amount = parseInt(document.getElementById('depositAmount').value) || 0;
+    const credits = Math.floor((amount / 50) * 12);
+    document.getElementById('calcCredits').textContent = credits;
+}
+
+function copyAccountNumber() {
+    navigator.clipboard.writeText('03268946071').then(() => {
+        showToast('Copied!', 'Account number copied to clipboard', 'success');
+    });
+}
+
+// Screenshot upload
+document.getElementById('paymentScreenshot')?.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('screenshotImg').src = e.target.result;
+            document.getElementById('screenshotPreview').style.display = 'block';
+            document.querySelector('.file-upload-content').style.display = 'none';
+        };
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+
+function removeScreenshot() {
+    document.getElementById('paymentScreenshot').value = '';
+    document.getElementById('screenshotPreview').style.display = 'none';
+    document.querySelector('.file-upload-content').style.display = 'flex';
+}
+
+document.getElementById('depositForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const amount = parseInt(document.getElementById('depositAmountField').value);
+    const trxId = document.getElementById('trxId').value.trim();
+    const screenshot = document.getElementById('screenshotImg').src;
+    const note = document.getElementById('depositNote').value.trim();
+
+    if (amount < 50 || amount > 50000) {
+        showToast('Error', 'Amount must be between PKR 50 and PKR 50,000', 'error');
+        return;
+    }
+
+    if (!trxId) {
+        showToast('Error', 'Please enter Transaction ID', 'error');
+        return;
+    }
+
+    const deposit = {
+        id: 'dep_' + Date.now(),
+        userId: APP.currentUser.id,
+        userName: APP.currentUser.name,
+        userEmail: APP.currentUser.email,
+        amount: amount,
+        credits: Math.floor((amount / 50) * 12),
+        trxId: trxId,
+        screenshot: screenshot || '',
+        note: note,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+    };
+
+    APP.deposits.push(deposit);
+    saveData();
+
+    // Reset form
+    document.getElementById('depositForm').reset();
+    removeScreenshot();
+
+    showToast('Payment Submitted!', 'Your payment has been submitted successfully and is awaiting admin approval.', 'success');
+    loadDepositHistory();
+});
+
+function loadDepositHistory() {
+    if (!APP.currentUser) return;
+    const userDeposits = APP.deposits.filter(d => d.userId === APP.currentUser.id).reverse();
+    const container = document.getElementById('depositHistory');
+
+    if (userDeposits.length === 0) {
+        container.innerHTML = '<div class="empty-state small"><i class="fas fa-receipt"></i><p>No deposits yet</p></div>';
+        return;
+    }
+
+    container.innerHTML = userDeposits.map(d => {
+        const statusClass = d.status === 'approved' ? 'status-approved' : d.status === 'rejected' ? 'status-rejected' : 'status-pending';
+        const statusIcon = d.status === 'approved' ? 'check-circle' : d.status === 'rejected' ? 'times-circle' : 'clock';
+        return `
+            <div class="deposit-item glass-card">
+                <div class="deposit-item-header">
+                    <span class="deposit-amount">PKR ${d.amount.toLocaleString()}</span>
+                    <span class="deposit-status ${statusClass}"><i class="fas fa-${statusIcon}"></i> ${d.status.charAt(0).toUpperCase() + d.status.slice(1)}</span>
+                </div>
+                <div class="deposit-item-details">
+                    <span><i class="fas fa-coins"></i> ${d.credits} Credits</span>
+                    <span><i class="fas fa-hashtag"></i> ${d.trxId}</span>
+                    <span><i class="fas fa-calendar"></i> ${new Date(d.createdAt).toLocaleDateString()}</span>
+                </div>
+            </div>`;
+    }).join('');
+}
+
+// ==================== IMAGE TO VIDEO ====================
+document.getElementById('sourceImage')?.addEventListener('change', function() {
+    if (this.files && this.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('imagePreview').src = e.target.result;
+            document.getElementById('imagePreviewContainer').style.display = 'block';
+            document.getElementById('imageUploadArea').style.display = 'none';
+        };
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+
+document.getElementById('motionPrompt')?.addEventListener('input', function() {
+    document.getElementById('motionCharCount').textContent = this.value.length;
+});
+
+function generateImageToVideo() {
+    if (!APP.currentUser) return;
+    
+    if (!document.getElementById('imagePreview').src || document.getElementById('imagePreview').src === window.location.href) {
+        showToast('Error', 'Please upload an image first', 'error');
+        return;
+    }
+
+    if ((APP.currentUser.credits || 0) < 3) {
+        showToast('Insufficient Credits', 'You need at least 3 credits. Please add more credits.', 'error');
+        return;
+    }
+
+    // Deduct credits
+    const user = APP.users.find(u => u.id === APP.currentUser.id);
+    if (user) {
+        user.credits = (user.credits || 0) - 3;
+        user.usedCredits = (user.usedCredits || 0) + 3;
+        APP.currentUser = user;
+        localStorage.setItem('avs_currentUser', JSON.stringify(user));
+        saveData();
+    }
+
+    // Add credit history entry
+    APP.creditHistory.push({
+        id: 'ch_' + Date.now(),
+        userId: APP.currentUser.id,
+        type: 'deduct',
+        amount: 3,
+        description: 'Image to Video generation',
+        createdAt: new Date().toISOString()
+    });
+    saveData();
+
+    // Show progress
+    document.getElementById('i2vStep1').style.display = 'none';
+    document.getElementById('i2vProgress').style.display = 'block';
+    simulateProgress('i2v');
+}
+
+function simulateProgress(type) {
+    const circle = document.getElementById(`${type}ProgressCircle`);
+    const percentEl = document.getElementById(`${type}Percent`);
+    const textEl = document.getElementById(`${type}ProgressText`);
+    
+    const circumference = 339.3;
+    let progress = 0;
+    const messages = [
+        'Analyzing input...',
+        'Generating frames...',
+        'Applying AI effects...',
+        'Rendering video...',
+        'Finalizing output...'
+    ];
+
+    const interval = setInterval(() => {
+        progress += Math.random() * 8 + 2;
+        if (progress > 100) progress = 100;
+
+        const offset = circumference - (progress / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+        percentEl.textContent = Math.round(progress) + '%';
+        
+        const msgIndex = Math.min(Math.floor(progress / 25), messages.length - 1);
+        if (textEl) textEl.textContent = messages[msgIndex];
+
+        // Update step indicators
+        if (type === 'i2v') {
+            if (progress > 20) document.getElementById('pStep2')?.classList.add('active');
+            if (progress > 50) document.getElementById('pStep3')?.classList.add('active');
+            if (progress > 80) document.getElementById('pStep4')?.classList.add('active');
+        }
+
+        if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(() => {
+                document.getElementById(`${type}Progress`).style.display = 'none';
+                document.getElementById(`${type}Result`).style.display = 'block';
+
+                // Save video to history
+                const prompt = type === 'i2v' 
+                    ? document.getElementById('motionPrompt')?.value 
+                    : document.getElementById('videoPrompt')?.value;
+
+                APP.videos.push({
+                    id: 'vid_' + Date.now(),
+                    userId: APP.currentUser.id,
+                    type: type === 'i2v' ? 'image' : 'text',
+                    prompt: prompt || 'AI Generated Video',
+                    createdAt: new Date().toISOString()
+                });
+                saveData();
+
+                showToast('Video Generated!', 'Your AI video is ready to download', 'success');
+            }, 500);
+        }
+    }, 200);
+}
+
+function resetI2V() {
+    document.getElementById('i2vStep1').style.display = 'block';
+    document.getElementById('i2vProgress').style.display = 'none';
+    document.getElementById('i2vResult').style.display = 'none';
+    document.getElementById('imageUploadArea').style.display = 'block';
+    document.getElementById('imagePreviewContainer').style.display = 'none';
+    document.getElementById('motionPrompt').value = '';
+    document.getElementById('sourceImage').value = '';
+    
+    // Reset step indicators
+    document.querySelectorAll('.p-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('pStep1')?.classList.add('active');
+}
+
+// ==================== TEXT TO VIDEO ====================
+document.getElementById('videoPrompt')?.addEventListener('input', function() {
+    document.getElementById('promptCharCount').textContent = this.value.length;
+});
+
+function setPrompt(btn) {
+    document.getElementById('videoPrompt').value = btn.textContent;
+    document.getElementById('promptCharCount').textContent = btn.textContent.length;
+}
+
+function selectStyle(btn) {
+    btn.closest('.style-grid').querySelectorAll('.style-option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function generateTextToVideo() {
+    if (!APP.currentUser) return;
+    
+    const prompt = document.getElementById('videoPrompt')?.value.trim();
+    if (!prompt) {
+        showToast('Error', 'Please enter a video prompt', 'error');
+        return;
+    }
+
+    if ((APP.currentUser.credits || 0) < 5) {
+        showToast('Insufficient Credits', 'You need at least 5 credits. Please add more credits.', 'error');
+        return;
+    }
+
+    // Deduct credits
+    const user = APP.users.find(u => u.id === APP.currentUser.id);
+    if (user) {
+        user.credits = (user.credits || 0) - 5;
+        user.usedCredits = (user.usedCredits || 0) + 5;
+        APP.currentUser = user;
+        localStorage.setItem('avs_currentUser', JSON.stringify(user));
+        saveData();
+    }
+
+    APP.creditHistory.push({
+        id: 'ch_' + Date.now(),
+        userId: APP.currentUser.id,
+        type: 'deduct',
+        amount: 5,
+        description: 'Text to Video generation',
+        createdAt: new Date().toISOString()
+    });
+    saveData();
+
+    document.getElementById('t2vStep1').style.display = 'none';
+    document.getElementById('t2vProgress').style.display = 'block';
+    simulateProgress('t2v');
+}
+
+function resetT2V() {
+    document.getElementById('t2vStep1').style.display = 'block';
+    document.getElementById('t2vProgress').style.display = 'none';
+    document.getElementById('t2vResult').style.display = 'none';
+    document.getElementById('videoPrompt').value = '';
+    document.getElementById('promptCharCount').textContent = '0';
+}
+
+// ==================== COMMON FUNCTIONS ====================
+function selectPill(btn) {
+    btn.closest('.option-pills').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+}
+
+function downloadVideo(type) {
+    showToast('Download', 'Video download started (Demo: actual download requires server integration)', 'info');
+}
+
+function shareVideo() {
+    if (navigator.share) {
+        navigator.share({ title: 'AI Video Studio', text: 'Check out my AI-generated video!', url: window.location.href });
+    } else {
+        showToast('Share', 'Link copied to clipboard!', 'success');
+    }
+}
+
+// ==================== HISTORY ====================
+function loadHistory() {
+    if (!APP.currentUser) return;
+    const userVideos = APP.videos.filter(v => v.userId === APP.currentUser.id).reverse();
+    const container = document.getElementById('historyList');
+
+    if (userVideos.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-video-slash"></i></div>
+                <h3>No Videos Yet</h3>
+                <p>Your generated videos will appear here</p>
+                <button class="btn-primary" onclick="showScreen('dashboardScreen')"><i class="fas fa-plus"></i> Create Video</button>
+            </div>`;
+        return;
+    }
+
+    container.innerHTML = userVideos.map(v => `
+        <div class="history-item glass-card">
+            <div class="history-thumb">
+                <div class="thumb-placeholder"><i class="fas fa-play-circle"></i></div>
+            </div>
+            <div class="history-info">
+                <span class="history-type ${v.type === 'image' ? 'type-image' : 'type-text'}">
+                    <i class="fas fa-${v.type === 'image' ? 'image' : 'font'}"></i>
+                    ${v.type === 'image' ? 'Image to Video' : 'Text to Video'}
+                </span>
+                <p class="history-prompt">${(v.prompt || '').substring(0, 80)}${(v.prompt || '').length > 80 ? '...' : ''}</p>
+                <span class="history-date"><i class="fas fa-calendar"></i> ${new Date(v.createdAt).toLocaleDateString()}</span>
+            </div>
+            <div class="history-actions">
+                <button class="action-btn" onclick="downloadVideo()"><i class="fas fa-download"></i></button>
+                <button class="action-btn danger" onclick="deleteVideo('${v.id}')"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function filterHistory(type, btn) {
+    document.querySelectorAll('.htab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    // Filter would be applied here
+    loadHistory();
+}
+
+function deleteVideo(videoId) {
+    APP.videos = APP.videos.filter(v => v.id !== videoId);
+    saveData();
+    loadHistory();
+    showToast('Deleted', 'Video removed from history', 'success');
+}
+
+// ==================== CREDIT HISTORY ====================
+function loadCreditHistory() {
+    if (!APP.currentUser) return;
+    const freshUser = APP.users.find(u => u.id === APP.currentUser.id);
+    if (freshUser) APP.currentUser = freshUser;
+    
+    const history = APP.creditHistory.filter(h => h.userId === APP.currentUser.id).reverse();
+    
+    const totalAdded = history.filter(h => h.type === 'add').reduce((sum, h) => sum + h.amount, 0);
+    const totalUsed = history.filter(h => h.type === 'deduct').reduce((sum, h) => sum + h.amount, 0);
+    
+    document.getElementById('totalCreditsAdded').textContent = totalAdded;
+    document.getElementById('totalCreditsUsedStat').textContent = totalUsed;
+    document.getElementById('totalCreditsRemaining').textContent = APP.currentUser.credits || 0;
+
+    const container = document.getElementById('creditHistoryList');
+    if (history.length === 0) {
+        container.innerHTML = '<div class="empty-state small"><i class="fas fa-coins"></i><p>No credit transactions yet</p></div>';
+        return;
+    }
+
+    container.innerHTML = history.map(h => `
+        <div class="credit-item">
+            <div class="credit-item-icon ${h.type === 'add' ? 'credit-add' : 'credit-deduct'}">
+                <i class="fas fa-${h.type === 'add' ? 'plus' : 'minus'}"></i>
+            </div>
+            <div class="credit-item-info">
+                <strong>${h.description}</strong>
+                <span>${new Date(h.createdAt).toLocaleDateString()} • ${new Date(h.createdAt).toLocaleTimeString()}</span>
+            </div>
+            <span class="credit-item-amount ${h.type === 'add' ? 'amount-add' : 'amount-deduct'}">
+                ${h.type === 'add' ? '+' : '-'}${h.amount}
+            </span>
+        </div>
+    `).join('');
+}
+
+// ==================== PROFILE ====================
+function updateProfile() {
+    if (!APP.currentUser) return;
+    const freshUser = APP.users.find(u => u.id === APP.currentUser.id);
+    if (freshUser) APP.currentUser = freshUser;
+    
+    document.getElementById('profileInitial').textContent = (APP.currentUser.name || 'U')[0].toUpperCase();
+    document.getElementById('profileName').textContent = APP.currentUser.name || 'User';
+    document.getElementById('profileEmail').textContent = APP.currentUser.email || '';
+    document.getElementById('pStatCredits').textContent = APP.currentUser.credits || 0;
+    document.getElementById('pStatVideos').textContent = APP.videos.filter(v => v.userId === APP.currentUser.id).length;
+    document.getElementById('pStatDeposits').textContent = APP.deposits.filter(d => d.userId === APP.currentUser.id && d.status === 'approved').length;
+}
+
+function showEditProfile() {
+    showToast('Edit Profile', 'Profile editing feature', 'info');
+}
+
+function showChangePassword() {
+    showToast('Change Password', 'Password change feature', 'info');
+}
+
+function logout() {
+    APP.currentUser = null;
+    APP.isAdmin = false;
+    localStorage.removeItem('avs_currentUser');
+    showToast('Logged Out', 'See you next time!', 'success');
+    showScreen('loginScreen');
+}
+
+// ==================== ADMIN PANEL ====================
+function loadAdminData() {
+    document.getElementById('adminTotalUsers').textContent = APP.users.length;
+    document.getElementById('adminPendingDeposits').textContent = APP.deposits.filter(d => d.status === 'pending').length;
+    document.getElementById('adminApprovedDeposits').textContent = APP.deposits.filter(d => d.status === 'approved').length;
+    
+    const totalCredits = APP.creditHistory.filter(h => h.type === 'add').reduce((sum, h) => sum + h.amount, 0);
+    document.getElementById('adminTotalCredits').textContent = totalCredits;
+    document.getElementById('adminTotalVideos').textContent = APP.videos.length;
+
+    loadAdminDeposits();
+    loadAdminUsers();
+}
+
+function loadAdminDeposits() {
+    const deposits = [...APP.deposits].reverse();
+    const container = document.getElementById('adminDepositList');
+
+    if (deposits.length === 0) {
+        container.innerHTML = '<div class="empty-state small"><i class="fas fa-receipt"></i><p>No deposit requests</p></div>';
+        return;
+    }
+
+    container.innerHTML = deposits.map(d => {
+        const statusClass = d.status === 'approved' ? 'status-approved' : d.status === 'rejected' ? 'status-rejected' : 'status-pending';
+        return `
+        <div class="admin-deposit-card glass-card">
+            <div class="admin-deposit-header">
+                <div>
+                    <strong>${d.userName || 'User'}</strong>
+                    <span class="admin-deposit-email">${d.userEmail}</span>
+                </div>
+                <span class="deposit-status ${statusClass}">${d.status.toUpperCase()}</span>
+            </div>
+            <div class="admin-deposit-body">
+                <div class="admin-deposit-detail">
+                    <span>Amount</span><strong>PKR ${d.amount.toLocaleString()}</strong>
+                </div>
+                <div class="admin-deposit-detail">
+                    <span>Credits</span><strong>${d.credits}</strong>
+                </div>
+                <div class="admin-deposit-detail">
+                    <span>TRX ID</span><strong>${d.trxId}</strong>
+                </div>
+                <div class="admin-deposit-detail">
+                    <span>Date</span><strong>${new Date(d.createdAt).toLocaleString()}</strong>
+                </div>
+                ${d.note ? `<div class="admin-deposit-detail full"><span>Note</span><strong>${d.note}</strong></div>` : ''}
+                ${d.screenshot ? `<div class="admin-screenshot" onclick="viewImage('${d.screenshot}')"><img src="${d.screenshot}" alt="Screenshot"><span>View Screenshot</span></div>` : ''}
+            </div>
+            ${d.status === 'pending' ? `
+            <div class="admin-deposit-actions">
+                <button class="btn-approve" onclick="approveDeposit('${d.id}')"><i class="fas fa-check"></i> Approve</button>
+                <button class="btn-reject" onclick="rejectDeposit('${d.id}')"><i class="fas fa-times"></i> Reject</button>
+            </div>` : ''}
+        </div>`;
+    }).join('');
+}
+
+function loadAdminUsers() {
+    const container = document.getElementById('adminUserList');
+    if (APP.users.length === 0) {
+        container.innerHTML = '<div class="empty-state small"><i class="fas fa-users"></i><p>No users yet</p></div>';
+        return;
+    }
+
+    container.innerHTML = APP.users.map(u => `
+        <div class="admin-user-card glass-card">
+            <div class="admin-user-avatar">${(u.name || 'U')[0].toUpperCase()}</div>
+            <div class="admin-user-info">
+                <strong>${u.name}</strong>
+                <span>${u.email}</span>
+                <div class="admin-user-stats">
+                    <span><i class="fas fa-coins"></i> ${u.credits || 0} Credits</span>
+                    <span><i class="fas fa-video"></i> ${APP.videos.filter(v => v.userId === u.id).length} Videos</span>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function approveDeposit(depositId) {
+    const deposit = APP.deposits.find(d => d.id === depositId);
+    if (!deposit) return;
+
+    deposit.status = 'approved';
+
+    // Add credits to user
+    const user = APP.users.find(u => u.id === deposit.userId);
+    if (user) {
+        user.credits = (user.credits || 0) + deposit.credits;
+        
+        // Add credit history
+        APP.creditHistory.push({
+            id: 'ch_' + Date.now(),
+            userId: deposit.userId,
+            type: 'add',
+            amount: deposit.credits,
+            description: `Deposit approved - PKR ${deposit.amount}`,
+            createdAt: new Date().toISOString()
+        });
+    }
+
+    saveData();
+    loadAdminData();
+    showToast('Approved!', `${deposit.credits} credits added to ${deposit.userName}`, 'success');
+}
+
+function rejectDeposit(depositId) {
+    const deposit = APP.deposits.find(d => d.id === depositId);
+    if (!deposit) return;
+
+    deposit.status = 'rejected';
+    saveData();
+    loadAdminData();
+    showToast('Rejected', 'Deposit has been rejected', 'error');
+}
+
+function switchAdminTab(tab, btn) {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('adminDepositsTab').style.display = tab === 'deposits' ? 'block' : 'none';
+    document.getElementById('adminUsersTab').style.display = tab === 'users' ? 'block' : 'none';
+}
+
+function viewImage(src) {
+    document.getElementById('viewerImage').src = src;
+    document.getElementById('imageViewerModal').style.display = 'flex';
+}
+
+function closeImageViewer() {
+    document.getElementById('imageViewerModal').style.display = 'none';
+}
+
+// ==================== TOOL SELECTOR MODAL ====================
+function showToolSelector() {
+    document.getElementById('toolModal').style.display = 'flex';
+    requestAnimationFrame(() => {
+        document.getElementById('toolModal').classList.add('modal-active');
+    });
+}
+
+function closeToolSelector() {
+    document.getElementById('toolModal').classList.remove('modal-active');
+    setTimeout(() => {
+        document.getElementById('toolModal').style.display = 'none';
+    }, 300);
+}
+
+// ==================== NOTIFICATIONS ====================
+function showNotifications() {
+    const pendingDeposits = APP.deposits.filter(d => d.userId === APP.currentUser?.id && d.status === 'pending');
+    if (pendingDeposits.length > 0) {
+        showToast('Pending Deposits', `You have ${pendingDeposits.length} pending deposit(s)`, 'info');
+    } else {
+        showToast('No Notifications', 'All caught up!', 'info');
+    }
+}
+
+// ==================== TOAST ====================
+function showToast(title, message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const icon = document.getElementById('toastIcon');
+    
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMessage').textContent = message;
+
+    const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+    };
+    
+    const colors = {
+        success: '#22c55e',
+        error: '#ef4444',
+        info: '#3b82f6',
+        warning: '#f59e0b'
+    };
+
+    icon.className = 'fas ' + (icons[type] || icons.success);
+    icon.style.color = colors[type] || colors.success;
+    toast.style.display = 'flex';
+    toast.classList.add('toast-show');
+
+    setTimeout(hideToast, 5000);
+}
+
+function hideToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.remove('toast-show');
+    setTimeout(() => { toast.style.display = 'none'; }, 300);
+}
+
+// ==================== DATA PERSISTENCE ====================
+function saveData() {
+    localStorage.setItem('avs_users', JSON.stringify(APP.users));
+    localStorage.setItem('avs_deposits', JSON.stringify(APP.deposits));
+    localStorage.setItem('avs_videos', JSON.stringify(APP.videos));
+    localStorage.setItem('avs_creditHistory', JSON.stringify(APP.creditHistory));
+    if (APP.currentUser) {
+        localStorage.setItem('avs_currentUser', JSON.stringify(APP.currentUser));
+    }
+}
+
+// ==================== DRAG & DROP ====================
+['imageUploadArea', 'screenshotArea'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag-over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+    el.addEventListener('drop', e => {
+        e.preventDefault();
+        el.classList.remove('drag-over');
+        const input = el.querySelector('input[type="file"]');
+        if (input && e.dataTransfer.files[0]) {
+            input.files = e.dataTransfer.files;
+            input.dispatchEvent(new Event('change'));
+        }
+    });
+});
+</script>
+
+</body>
+</html>

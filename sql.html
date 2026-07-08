@@ -1,0 +1,54 @@
+CREATE DATABASE ai_video_studio;
+USE ai_video_studio;
+
+CREATE TABLE users (
+    id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    credits INT DEFAULT 0,
+    used_credits INT DEFAULT 0,
+    verified TINYINT DEFAULT 0,
+    otp VARCHAR(10),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE deposits (
+    id VARCHAR(50) PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL,
+    amount INT NOT NULL,
+    credits INT NOT NULL,
+    trx_id VARCHAR(100) NOT NULL,
+    screenshot VARCHAR(500),
+    note TEXT,
+    status ENUM('pending','approved','rejected') DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE videos (
+    id VARCHAR(50) PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL,
+    type ENUM('image','text') NOT NULL,
+    prompt TEXT,
+    video_path VARCHAR(500),
+    duration INT DEFAULT 3,
+    aspect_ratio VARCHAR(10) DEFAULT '9:16',
+    style VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE credit_history (
+    id VARCHAR(50) PRIMARY KEY,
+    user_id VARCHAR(50) NOT NULL,
+    type ENUM('add','deduct') NOT NULL,
+    amount INT NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+INSERT INTO users (id, name, email, password, credits, verified) 
+VALUES ('admin', 'Admin', 'admin@aivideostudio.com', 
+        '$2y$10$hash_here', 0, 1);
